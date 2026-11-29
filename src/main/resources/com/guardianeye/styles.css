@@ -1,0 +1,944 @@
+/* =========================================================
+   GUARDIANEYE - VIOLET & GOLD CYBER THEME  (JavaFX CSS only)
+   Note: JavaFX CSS has no transitions, so hover/pressed
+   changes are instant state changes.
+   ========================================================= */
+
+/* ---------- ROOT + DESIGN TOKENS ---------- */
+.app-root {
+    -ge-text: #F6F0FF;
+    -ge-muted: #B9AAD6;
+    -ge-gold: #D4A94F;
+    -ge-gold-light: #F2D48A;
+
+    -fx-background-color: #0B0618;
+    -fx-font-family: "Segoe UI";
+    -fx-focus-color: #F2D48A;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ---------- FIXED BACKGROUND (layered lighting + depth) ----------
+   Later layers paint on top of earlier ones. */
+.bg-layer {
+    -fx-background-color:
+        /* 1 base depth */
+        linear-gradient(to bottom right, #0E0722 0%, #170B36 45%, #0B0618 100%),
+        /* 2 + 3 faint cyber grid */
+        linear-gradient(from 0px 0px to 0px 56px, repeat,
+            rgba(167,139,250,0.13) 0px, rgba(167,139,250,0.13) 1px,
+            rgba(167,139,250,0) 1px, rgba(167,139,250,0) 56px),
+        linear-gradient(from 0px 0px to 56px 0px, repeat,
+            rgba(167,139,250,0.13) 0px, rgba(167,139,250,0.13) 1px,
+            rgba(167,139,250,0) 1px, rgba(167,139,250,0) 56px),
+        /* 4 fades the grid out toward the edges */
+        radial-gradient(center 68% 36%, radius 62%,
+            rgba(11,6,24,0.0) 0%, rgba(11,6,24,0.0) 18%, rgba(11,6,24,0.94) 100%),
+        /* 5 neon violet pool behind the hero illustration */
+        radial-gradient(center 76% 32%, radius 46%,
+            rgba(139,92,246,0.42) 0%, rgba(139,92,246,0.15) 55%, rgba(139,92,246,0) 100%),
+        /* 6 deep purple pool, top-left */
+        radial-gradient(center 6% 8%, radius 44%,
+            rgba(109,40,217,0.34) 0%, rgba(109,40,217,0.10) 60%, rgba(109,40,217,0) 100%),
+        /* 7 warm gold bounce light from below */
+        radial-gradient(center 50% 108%, radius 55%,
+            rgba(212,169,79,0.16) 0%, rgba(212,169,79,0) 100%),
+        /* 8 vignette */
+        radial-gradient(center 50% 50%, radius 78%,
+            rgba(4,2,12,0) 55%, rgba(4,2,12,0.62) 100%);
+}
+
+/* ---------- TOP NAVIGATION ---------- */
+.top-navigation {
+    -fx-background-color:
+        linear-gradient(to bottom, rgba(34,15,76,0.97), rgba(16,8,38,0.94));
+    -fx-padding: 0 32px 0 32px;
+    -fx-border-color: transparent transparent rgba(167,139,250,0.30) transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-effect: dropshadow(gaussian, rgba(139,92,246,0.30), 26, 0.15, 0, 5);
+}
+
+.brand-mark {
+    -fx-fill: linear-gradient(to bottom, #F7E2A5, #C79A3B);
+    -fx-effect: dropshadow(gaussian, rgba(212,169,79,0.55), 12, 0.1, 0, 0);
+}
+
+.brand {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.brand-highlight {
+    -fx-text-fill: -ge-gold;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* Nav links: always reserve a 2px bottom border so hover never shifts layout */
+.nav-link {
+    -fx-text-fill: #BFB0DE;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-padding: 8px 2px 7px 2px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.nav-link:hover {
+    -fx-text-fill: -ge-gold-light;
+    -fx-border-color: transparent transparent rgba(242,212,138,0.60) transparent;
+    -fx-effect: dropshadow(gaussian, rgba(212,169,79,0.45), 10, 0.05, 0, 0);
+}
+
+.nav-link.active-link {
+    -fx-text-fill: -ge-gold-light;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent -ge-gold transparent;
+}
+
+/* Nav CTA: gold pill */
+.nav-button {
+    -fx-background-color:
+        linear-gradient(to bottom, #F7E2A5, #D4A94F 55%, #B8892F),
+        linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0) 55%);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12px, 11px;
+    -fx-text-fill: #24103F;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 11px 26px 11px 26px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(212,169,79,0.40), 16, 0.1, 0, 0);
+}
+
+.nav-button:hover {
+    -fx-background-color:
+        linear-gradient(to bottom, #FFF0C4, #E8C168 55%, #C99A3C),
+        linear-gradient(to bottom, rgba(255,255,255,0.40), rgba(255,255,255,0) 55%);
+    -fx-effect: dropshadow(gaussian, rgba(242,212,138,0.75), 24, 0.2, 0, 0);
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+}
+
+.nav-button:pressed {
+    -fx-background-color:
+        linear-gradient(to bottom, #D4A94F, #B8892F),
+        linear-gradient(to bottom, rgba(255,255,255,0.10), rgba(255,255,255,0) 55%);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.nav-button:focused {
+    -fx-border-color: rgba(255,255,255,0.85);
+    -fx-border-radius: 12px;
+    -fx-border-width: 1.5px;
+}
+
+/* ---------- SCROLL AREA ---------- */
+.main-scroll {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.main-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.main-scroll > .corner {
+    -fx-background-color: transparent;
+}
+
+.main-scroll > .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 12px;
+    -fx-padding: 4px 2px 4px 2px;
+}
+
+.main-scroll > .scroll-bar:vertical > .track {
+    -fx-background-color: rgba(255,255,255,0.03);
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+}
+
+.main-scroll > .scroll-bar:vertical > .thumb {
+    -fx-background-color: linear-gradient(to right, #6D3BD2, #8B5CF6);
+    -fx-background-radius: 6px;
+    -fx-background-insets: 0;
+}
+
+.main-scroll > .scroll-bar:vertical > .thumb:hover {
+    -fx-background-color: linear-gradient(to right, #D4A94F, #F2D48A);
+}
+
+.main-scroll > .scroll-bar > .increment-button,
+.main-scroll > .scroll-bar > .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-min-height: 0;
+    -fx-max-height: 0;
+    -fx-background-color: transparent;
+}
+
+.main-scroll > .scroll-bar .increment-arrow,
+.main-scroll > .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ---------- PAGE COLUMN ---------- */
+.main-content {
+    -fx-padding: 36px 48px 56px 48px;
+}
+
+.hero-section {
+    -fx-padding: 10px 0 0 0;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero-text {
+    -fx-padding: 8px 0 8px 0;
+}
+
+/* Badge pill with glowing dot */
+.eyebrow {
+    -fx-text-fill: -ge-gold-light;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-graphic-text-gap: 9px;
+    -fx-padding: 7px 16px 7px 14px;
+    -fx-background-color: rgba(139,92,246,0.16);
+    -fx-background-radius: 20px;
+    -fx-border-color: rgba(167,139,250,0.42);
+    -fx-border-radius: 20px;
+    -fx-border-width: 1px;
+}
+
+.badge-dot {
+    -fx-fill: -ge-gold-light;
+    -fx-effect: dropshadow(gaussian, rgba(242,212,138,0.95), 8, 0.3, 0, 0);
+}
+
+.hero-title {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 46px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(139,92,246,0.40), 28, 0.1, 0, 0);
+}
+
+.hero-description {
+    -fx-text-fill: -ge-muted;
+    -fx-font-size: 16px;
+    -fx-line-spacing: 4px;
+}
+
+.hero-actions {
+    -fx-padding: 8px 0 0 0;
+}
+
+/* Primary CTA: violet with neon glow */
+.primary-button {
+    -fx-background-color:
+        linear-gradient(to bottom right, #B79BFF, #7C3AED 55%, #5B21B6),
+        linear-gradient(to bottom, rgba(255,255,255,0.28), rgba(255,255,255,0) 55%);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 12px, 11px;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 14px 28px 14px 28px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(168,85,247,0.55), 22, 0.1, 0, 0);
+}
+
+.primary-button:hover {
+    -fx-background-color:
+        linear-gradient(to bottom right, #CDB8FF, #9254F5 55%, #6D2FD0),
+        linear-gradient(to bottom, rgba(255,255,255,0.34), rgba(255,255,255,0) 55%);
+    -fx-effect: dropshadow(gaussian, rgba(192,132,252,0.90), 30, 0.2, 0, 0);
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+}
+
+.primary-button:pressed {
+    -fx-background-color:
+        linear-gradient(to bottom right, #7C3AED, #4C1D95),
+        linear-gradient(to bottom, rgba(255,255,255,0.08), rgba(255,255,255,0) 55%);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.primary-button:focused {
+    -fx-border-color: -ge-gold-light;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1.5px;
+}
+
+/* Secondary CTA: glass with gold outline */
+.secondary-button {
+    -fx-background-color: rgba(255,255,255,0.04);
+    -fx-background-radius: 12px;
+    -fx-text-fill: -ge-gold-light;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-border-color: rgba(242,212,138,0.55);
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 13px 28px 13px 28px;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: rgba(212,169,79,0.15);
+    -fx-border-color: -ge-gold-light;
+    -fx-effect: dropshadow(gaussian, rgba(212,169,79,0.45), 18, 0.1, 0, 0);
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: rgba(212,169,79,0.25);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.secondary-button:focused {
+    -fx-border-color: white;
+    -fx-border-width: 1.5px;
+}
+
+/* ---------- HERO ILLUSTRATION ---------- */
+.hero-glow {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%,
+        rgba(168,85,247,0.50) 0%, rgba(124,58,237,0.20) 50%, rgba(124,58,237,0) 100%);
+}
+
+.ring-dashed {
+    -fx-fill: transparent;
+    -fx-stroke: rgba(167,139,250,0.42);
+    -fx-stroke-width: 1.2px;
+    -fx-stroke-dash-array: 3 9;
+}
+
+.ring-gold {
+    -fx-fill: transparent;
+    -fx-stroke: rgba(212,169,79,0.38);
+    -fx-stroke-width: 1px;
+}
+
+.orbit-dot-gold {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%,
+        #FFF1C2 0%, #E3B85C 55%, rgba(227,184,92,0) 100%);
+}
+
+.orbit-dot-violet {
+    -fx-fill: radial-gradient(center 50% 50%, radius 50%,
+        #EBDDFF 0%, #A78BFA 55%, rgba(167,139,250,0) 100%);
+}
+
+.lens {
+    -fx-fill: radial-gradient(center 50% 38%, radius 75%, #2E1566 0%, #170B38 70%, #0E0722 100%);
+    -fx-stroke: linear-gradient(to bottom, rgba(167,139,250,0.80), rgba(167,139,250,0.10));
+    -fx-stroke-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, rgba(168,85,247,0.55), 40, 0.2, 0, 0);
+}
+
+.shield {
+    -fx-fill: linear-gradient(to bottom, #A678FF 0%, #6D28D9 50%, #3B0F85 100%);
+    -fx-stroke: linear-gradient(to bottom, #F7E2A5, #C79A3B);
+    -fx-stroke-width: 2.5px;
+    -fx-stroke-line-join: round;
+    -fx-effect: dropshadow(gaussian, rgba(168,85,247,0.85), 30, 0.2, 0, 0);
+}
+
+.shield-inner {
+    -fx-fill: rgba(255,255,255,0.07);
+    -fx-stroke: rgba(255,255,255,0.20);
+    -fx-stroke-width: 1px;
+    -fx-stroke-line-join: round;
+}
+
+/* Floating glass chips */
+.hero-chip {
+    -fx-background-color: rgba(26,12,56,0.86);
+    -fx-background-radius: 14px;
+    -fx-border-color: rgba(167,139,250,0.40);
+    -fx-border-radius: 14px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 16px 10px 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.50), 18, 0.15, 0, 6);
+}
+
+.chip-title {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.chip-status {
+    -fx-text-fill: -ge-muted;
+    -fx-font-size: 11px;
+}
+
+.chip-dot-gold {
+    -fx-fill: -ge-gold-light;
+    -fx-effect: dropshadow(gaussian, rgba(242,212,138,0.9), 8, 0.3, 0, 0);
+}
+
+.chip-dot-violet {
+    -fx-fill: #C4B0FF;
+    -fx-effect: dropshadow(gaussian, rgba(167,139,250,0.95), 8, 0.3, 0, 0);
+}
+
+/* =========================================================
+   FEATURE SECTION
+   ========================================================= */
+.feature-section {
+    -fx-padding: 8px 0 0 0;
+}
+
+.section-eyebrow {
+    -fx-text-fill: -ge-gold;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(139,92,246,0.35), 22, 0.1, 0, 0);
+}
+
+/* Card = gradient outline layer + opaque fill layer inset by 1px */
+.feature-card {
+    -fx-background-color:
+        linear-gradient(to bottom right, rgba(167,139,250,0.60), rgba(167,139,250,0.08) 45%, rgba(212,169,79,0.32)),
+        linear-gradient(to bottom right, #2A1560, #170B38 60%, #130A2B);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 20px, 19px;
+    -fx-padding: 26px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.50), 26, 0.1, 0, 10);
+}
+
+.feature-card:hover {
+    -fx-background-color:
+        linear-gradient(to bottom right, #F2D48A, rgba(167,139,250,0.75) 50%, #D4A94F),
+        linear-gradient(to bottom right, #3A1D80, #1E0F45 65%, #170C36);
+    -fx-effect: dropshadow(gaussian, rgba(168,85,247,0.60), 36, 0.15, 0, 0);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.icon-tile {
+    -fx-background-color: linear-gradient(to bottom right, #5B2FB5, #2E1666);
+    -fx-background-radius: 16px;
+    -fx-border-color: rgba(212,169,79,0.50);
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(168,85,247,0.45), 18, 0.1, 0, 0);
+}
+
+.feature-card:hover .icon-tile {
+    -fx-border-color: -ge-gold-light;
+    -fx-effect: dropshadow(gaussian, rgba(242,212,138,0.55), 20, 0.15, 0, 0);
+}
+
+.icon-stroke {
+    -fx-fill: transparent;
+    -fx-stroke: -ge-gold-light;
+    -fx-stroke-width: 2.2px;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.icon-stroke-thick {
+    -fx-stroke: -ge-gold-light;
+    -fx-stroke-width: 3px;
+    -fx-stroke-line-cap: round;
+}
+
+.icon-fill {
+    -fx-fill: -ge-gold-light;
+}
+
+.icon-cut {
+    -fx-fill: #2E1666;
+}
+
+.card-title {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.feature-card:hover .card-title {
+    -fx-text-fill: -ge-gold-light;
+}
+
+.card-description {
+    -fx-text-fill: -ge-muted;
+    -fx-font-size: 13px;
+    -fx-line-spacing: 3px;
+}
+
+.card-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -ge-gold;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 0 4px 0;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.card-button:hover {
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(242,212,138,0.70), 10, 0.1, 0, 0);
+}
+
+.card-button:focused {
+    -fx-text-fill: -ge-gold-light;
+    -fx-underline: true;
+}
+
+/* =========================================================
+   NAVIGATION POLISH
+   ========================================================= */
+.nav-link:focused {
+    -fx-text-fill: white;
+    -fx-border-color: transparent transparent rgba(255,255,255,0.85) transparent;
+}
+
+.feature-card {
+    -fx-cursor: hand;
+}
+
+/* =========================================================
+   TOOL SCREENS (Password / Metadata / Phishing)
+   ========================================================= */
+.page-subtitle {
+    -fx-alignment: center;
+    -fx-text-fill: -ge-muted;
+    -fx-font-size: 15px;
+    -fx-text-alignment: center;
+    -fx-line-spacing: 3px;
+}
+
+/* Static glass panel: same gradient outline as the feature cards, without the hover motion */
+.panel {
+    -fx-background-color:
+        linear-gradient(to bottom right, rgba(167,139,250,0.50), rgba(167,139,250,0.07) 45%, rgba(212,169,79,0.28)),
+        linear-gradient(to bottom right, #251254, #160A35 60%, #130A2B);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 20px, 19px;
+    -fx-padding: 26px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 26, 0.1, 0, 10);
+}
+
+.panel-title {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.panel-subtitle {
+    -fx-text-fill: -ge-gold-light;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 0 0 0;
+}
+
+.field-label {
+    -fx-text-fill: -ge-muted;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.note-text {
+    -fx-text-fill: #A596C6;
+    -fx-font-size: 12.5px;
+    -fx-line-spacing: 2px;
+}
+
+.summary-text {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 14px;
+    -fx-line-spacing: 3px;
+}
+
+/* ---------- inputs ---------- */
+.guardian-input {
+    -fx-background-color: rgba(11,6,24,0.78);
+    -fx-background-insets: 0;
+    -fx-background-radius: 12px;
+    -fx-border-color: rgba(167,139,250,0.42);
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-text-fill: -ge-text;
+    -fx-prompt-text-fill: #7F70A3;
+    -fx-highlight-fill: #7C3AED;
+    -fx-highlight-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 12px 14px 12px 14px;
+}
+
+.guardian-input:hover {
+    -fx-border-color: rgba(242,212,138,0.55);
+}
+
+.guardian-input:focused {
+    -fx-border-color: -ge-gold-light;
+    -fx-effect: dropshadow(gaussian, rgba(168,85,247,0.55), 16, 0.1, 0, 0);
+}
+
+.ghost-button {
+    -fx-background-color: rgba(255,255,255,0.05);
+    -fx-background-radius: 12px;
+    -fx-border-color: rgba(167,139,250,0.40);
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-text-fill: -ge-muted;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 11px 14px 11px 14px;
+    -fx-cursor: hand;
+}
+
+.ghost-button:hover {
+    -fx-text-fill: -ge-gold-light;
+    -fx-border-color: -ge-gold-light;
+}
+
+.ghost-button:focused {
+    -fx-border-color: white;
+}
+
+.guardian-check {
+    -fx-text-fill: -ge-muted;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.guardian-check > .box {
+    -fx-background-color: rgba(11,6,24,0.85);
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-color: rgba(167,139,250,0.55);
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-padding: 4px;
+}
+
+.guardian-check:hover > .box {
+    -fx-border-color: -ge-gold-light;
+}
+
+.guardian-check:selected > .box {
+    -fx-background-color: linear-gradient(to bottom, #F7E2A5, #C79A3B);
+    -fx-border-color: -ge-gold-light;
+}
+
+.guardian-check:selected > .box > .mark {
+    -fx-background-color: #24103F;
+}
+
+.guardian-check:focused > .box {
+    -fx-border-color: white;
+}
+
+.guardian-spinner {
+    -fx-progress-color: -ge-gold-light;
+}
+
+.inline-error {
+    -fx-text-fill: #FF8FA8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- results ---------- */
+.result-level {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ge-text;
+}
+
+.result-score {
+    -fx-font-size: 13px;
+    -fx-text-fill: -ge-muted;
+}
+
+.level-text-1 { -fx-text-fill: #FF6B8E; }
+.level-text-2 { -fx-text-fill: #FFA06B; }
+.level-text-3 { -fx-text-fill: #F2D48A; }
+.level-text-4 { -fx-text-fill: #8BE3A8; }
+.level-text-5 { -fx-text-fill: #5EEAD4; }
+
+.meter-seg {
+    -fx-background-color: rgba(255,255,255,0.09);
+    -fx-background-radius: 6px;
+    -fx-min-height: 10px;
+    -fx-pref-height: 10px;
+    -fx-max-height: 10px;
+}
+
+.meter-seg.level-1 { -fx-background-color: linear-gradient(to right, #FF6B8E, #E0446C); }
+.meter-seg.level-2 { -fx-background-color: linear-gradient(to right, #FFA06B, #F27B3D); }
+.meter-seg.level-3 { -fx-background-color: linear-gradient(to right, #F7E2A5, #D4A94F); }
+.meter-seg.level-4 { -fx-background-color: linear-gradient(to right, #A7F0BD, #4FCB85); }
+.meter-seg.level-5 { -fx-background-color: linear-gradient(to right, #8CF5E4, #22C6B0); }
+
+.meter-bar {
+    -fx-background-color: rgba(255,255,255,0.09);
+    -fx-background-radius: 6px;
+    -fx-min-height: 10px;
+    -fx-pref-height: 10px;
+    -fx-max-height: 10px;
+}
+
+.meter-fill {
+    -fx-background-radius: 6px;
+}
+
+.meter-fill.risk-low { -fx-background-color: linear-gradient(to right, #A7F0BD, #4FCB85); }
+.meter-fill.risk-medium { -fx-background-color: linear-gradient(to right, #F7E2A5, #D4A94F); }
+.meter-fill.risk-high { -fx-background-color: linear-gradient(to right, #FF8FA8, #E0446C); }
+
+.result-level.risk-low { -fx-text-fill: #8BE3A8; }
+.result-level.risk-medium { -fx-text-fill: #F2D48A; }
+.result-level.risk-high { -fx-text-fill: #FF6B8E; }
+
+.check-icon {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.check-pass { -fx-text-fill: #8BE3A8; }
+.check-fail { -fx-text-fill: #FF8FA8; }
+
+.check-text {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 13.5px;
+}
+
+.check-detail {
+    -fx-text-fill: #A596C6;
+    -fx-font-size: 12.5px;
+    -fx-line-spacing: 2px;
+}
+
+.tip-dot {
+    -fx-fill: -ge-gold-light;
+    -fx-translate-y: 6px;
+}
+
+.tip-text {
+    -fx-text-fill: -ge-muted;
+    -fx-font-size: 13.5px;
+    -fx-line-spacing: 2px;
+}
+
+/* ---------- phishing indicators ---------- */
+.detail-box {
+    -fx-background-color: rgba(11,6,24,0.55);
+    -fx-background-radius: 14px;
+    -fx-padding: 14px 16px 14px 16px;
+}
+
+.indicator-title {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+}
+
+.indicator-detail {
+    -fx-text-fill: #A596C6;
+    -fx-font-size: 12.5px;
+    -fx-line-spacing: 2px;
+}
+
+.indicator-points {
+    -fx-text-fill: -ge-gold-light;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-color: rgba(212,169,79,0.14);
+    -fx-background-radius: 10px;
+    -fx-padding: 3px 9px 3px 9px;
+    -fx-min-width: 38px;
+    -fx-alignment: CENTER;
+}
+
+.sev-info { -fx-fill: #9C8BC4; -fx-translate-y: 4px; }
+.sev-low { -fx-fill: #F2D48A; -fx-translate-y: 4px; }
+.sev-medium { -fx-fill: #FFA06B; -fx-translate-y: 4px; }
+.sev-high { -fx-fill: #FF6B8E; -fx-translate-y: 4px; }
+
+.disclaimer {
+    -fx-text-fill: #D9C79A;
+    -fx-font-size: 12.5px;
+    -fx-line-spacing: 3px;
+    -fx-background-color: rgba(212,169,79,0.09);
+    -fx-background-radius: 12px;
+    -fx-border-color: rgba(212,169,79,0.45);
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 14px 16px 14px 16px;
+}
+
+/* ---------- metadata ---------- */
+.drop-zone {
+    -fx-min-height: 130px;
+    -fx-background-color: rgba(139,92,246,0.08);
+    -fx-background-radius: 16px;
+    -fx-border-color: rgba(167,139,250,0.55);
+    -fx-border-radius: 16px;
+    -fx-border-width: 1.5px;
+    -fx-border-style: dashed;
+    -fx-cursor: hand;
+}
+
+.drop-zone:hover {
+    -fx-background-color: rgba(139,92,246,0.16);
+    -fx-border-color: -ge-gold-light;
+}
+
+.drop-zone-active {
+    -fx-background-color: rgba(212,169,79,0.16);
+    -fx-border-color: -ge-gold-light;
+    -fx-effect: dropshadow(gaussian, rgba(212,169,79,0.45), 22, 0.1, 0, 0);
+}
+
+.drop-title {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.file-info {
+    -fx-background-color: rgba(255,255,255,0.04);
+    -fx-background-radius: 14px;
+    -fx-padding: 14px;
+}
+
+.preview-image {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 12, 0.1, 0, 4);
+}
+
+.status-banner {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 13.5px;
+    -fx-line-spacing: 2px;
+    -fx-padding: 12px 16px 12px 16px;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.status-success {
+    -fx-background-color: rgba(79,203,133,0.13);
+    -fx-border-color: rgba(79,203,133,0.55);
+}
+
+.status-error {
+    -fx-background-color: rgba(224,68,108,0.15);
+    -fx-border-color: rgba(255,107,142,0.60);
+}
+
+.status-warning {
+    -fx-background-color: rgba(212,169,79,0.13);
+    -fx-border-color: rgba(212,169,79,0.60);
+}
+
+.status-info {
+    -fx-background-color: rgba(139,92,246,0.15);
+    -fx-border-color: rgba(167,139,250,0.55);
+}
+
+.meta-category {
+    -fx-text-fill: -ge-gold;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 0 2px 0;
+}
+
+.meta-row {
+    -fx-padding: 5px 0 5px 0;
+    -fx-border-color: transparent transparent rgba(167,139,250,0.14) transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.meta-key {
+    -fx-text-fill: #A596C6;
+    -fx-font-size: 13px;
+}
+
+.meta-value {
+    -fx-text-fill: -ge-text;
+    -fx-font-size: 13px;
+}
+
+.meta-more {
+    -fx-text-fill: #A596C6;
+    -fx-font-size: 12.5px;
+}
+
+.sensitive-tag {
+    -fx-text-fill: #FFB86B;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-background-color: rgba(255,160,107,0.14);
+    -fx-background-radius: 8px;
+    -fx-padding: 2px 8px 2px 8px;
+}
+
+/* =========================================================
+   DIALOGS (separate scene: literal colours, no lookups)
+   ========================================================= */
+.guardian-dialog {
+    -fx-background-color: #170B38;
+    -fx-border-color: rgba(167,139,250,0.45);
+    -fx-border-width: 1px;
+    -fx-font-family: "Segoe UI";
+}
+
+.guardian-dialog .dialog-text {
+    -fx-text-fill: #F6F0FF;
+    -fx-font-size: 14px;
+    -fx-line-spacing: 3px;
+    -fx-padding: 14px 14px 6px 14px;
+}
+
+.guardian-dialog .button-bar > .container {
+    -fx-background-color: transparent;
+}
+
+.guardian-dialog .button {
+    -fx-background-color: rgba(255,255,255,0.06);
+    -fx-background-radius: 10px;
+    -fx-border-color: rgba(242,212,138,0.55);
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-text-fill: #F2D48A;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 20px 8px 20px;
+    -fx-cursor: hand;
+}
+
+.guardian-dialog .button:hover {
+    -fx-background-color: rgba(212,169,79,0.20);
+    -fx-border-color: #F2D48A;
+}
+
+.guardian-dialog .button:default {
+    -fx-background-color: linear-gradient(to bottom right, #B79BFF, #7C3AED 55%, #5B21B6);
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+}
+
+.guardian-dialog .button:focused {
+    -fx-border-color: white;
+}

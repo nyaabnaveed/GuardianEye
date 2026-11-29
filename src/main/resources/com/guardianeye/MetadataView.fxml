@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Metadata Scrubber screen. Styled by styles.css (loaded by the main window). -->
+<VBox maxWidth="1120.0" maxHeight="-Infinity"
+      spacing="26.0" alignment="TOP_CENTER"
+      styleClass="main-content"
+      xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.guardianeye.controller.MetadataController">
+    <children>
+
+        <VBox spacing="10.0" alignment="CENTER">
+            <children>
+                <Label text="METADATA SCRUBBER" styleClass="section-eyebrow"/>
+                <Label text="Metadata Scrubber" styleClass="section-title"/>
+                <Label text="See the hidden data inside your photos and save a clean copy. Everything happens on this computer."
+                       wrapText="true" textAlignment="CENTER" maxWidth="620.0"
+                       styleClass="page-subtitle"/>
+            </children>
+        </VBox>
+
+        <!-- CHOOSE -->
+        <VBox maxWidth="860.0" spacing="16.0" styleClass="panel">
+            <children>
+                <Label text="Choose an image" styleClass="panel-title"/>
+
+                <StackPane fx:id="dropZone" styleClass="drop-zone"
+                           onMouseClicked="#onBrowse"
+                           onDragOver="#onDragOver" onDragExited="#onDragExited" onDragDropped="#onDrop">
+                    <children>
+                        <VBox alignment="CENTER" spacing="10.0" mouseTransparent="true">
+                            <children>
+                                <Label text="Drop a JPG or PNG image here" styleClass="drop-title"/>
+                                <Label text="or click to browse your files" styleClass="note-text"/>
+                            </children>
+                        </VBox>
+                    </children>
+                </StackPane>
+
+                <HBox fx:id="fileInfoBox" spacing="16.0" alignment="CENTER_LEFT" styleClass="file-info">
+                    <children>
+                        <ImageView fx:id="preview" fitWidth="130.0" fitHeight="96.0" preserveRatio="true"
+                                   styleClass="preview-image"/>
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label fx:id="fileNameLabel" wrapText="true" styleClass="card-title"/>
+                                <Label fx:id="fileDetailsLabel" wrapText="true" styleClass="note-text"/>
+                            </children>
+                        </VBox>
+                        <Button text="Choose another" onAction="#onBrowse" styleClass="secondary-button"/>
+                    </children>
+                </HBox>
+
+                <Label fx:id="statusBanner" wrapText="true" maxWidth="Infinity" styleClass="status-banner"/>
+            </children>
+        </VBox>
+
+        <!-- FINDINGS -->
+        <VBox fx:id="reportPanel" maxWidth="860.0" spacing="14.0" styleClass="panel">
+            <children>
+                <Label text="Metadata found" styleClass="panel-title"/>
+                <Label fx:id="gpsBanner" wrapText="true" maxWidth="Infinity" styleClass="status-banner, status-warning"/>
+                <Label fx:id="reportSummary" wrapText="true" styleClass="summary-text"/>
+                <VBox fx:id="metaList" spacing="7.0"/>
+                <VBox fx:id="containersBox" spacing="8.0"/>
+            </children>
+        </VBox>
+
+        <!-- ACTIONS -->
+        <VBox fx:id="actionsPanel" maxWidth="860.0" spacing="14.0" styleClass="panel">
+            <children>
+                <Label text="Remove it" styleClass="panel-title"/>
+                <Label text="A new, clean copy is saved where you choose. Your original image is never changed unless you pick it as the destination and confirm."
+                       wrapText="true" styleClass="note-text"/>
+
+                <CheckBox fx:id="keepOrientation"
+                          text="Keep the image orientation tag so the photo does not appear rotated (it is not identifying)"
+                          wrapText="true" styleClass="guardian-check"/>
+
+                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                    <children>
+                        <Button fx:id="cleanButton" text="Remove Metadata &amp; Save Copy…" onAction="#onClean"
+                                styleClass="primary-button"/>
+                        <Button fx:id="resetButton" text="Start over" onAction="#onReset"
+                                styleClass="secondary-button"/>
+                        <ProgressIndicator fx:id="busy" prefWidth="26.0" prefHeight="26.0" maxWidth="26.0"
+                                           maxHeight="26.0" styleClass="guardian-spinner"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <!-- RESULT -->
+        <VBox fx:id="resultPanel" maxWidth="860.0" spacing="12.0" styleClass="panel">
+            <children>
+                <Label fx:id="resultTitle" styleClass="panel-title"/>
+                <VBox fx:id="resultList" spacing="9.0"/>
+            </children>
+        </VBox>
+
+    </children>
+</VBox>

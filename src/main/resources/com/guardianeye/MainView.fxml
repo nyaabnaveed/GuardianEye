@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Polyline?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane prefHeight="780.0" prefWidth="1280.0"
+            styleClass="app-root"
+            stylesheets="@styles.css"
+            focusTraversable="true"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.guardianeye.controller.MainController">
+
+    <!--
+        MAIN DASHBOARD
+        Declared before <top> on purpose: BorderPane paints children in the order
+        they are added, so the navigation bar (and its glow) is drawn above the content.
+    -->
+    <center>
+        <StackPane>
+            <children>
+
+                <!-- Fixed background: base gradient, faint grid, vignette and light pools (see styles.css) -->
+                <Region styleClass="bg-layer" mouseTransparent="true"/>
+
+                <ScrollPane fx:id="mainScroll"
+                            fitToWidth="true"
+                            fitToHeight="false"
+                            hbarPolicy="NEVER"
+                            vbarPolicy="AS_NEEDED"
+                            styleClass="main-scroll">
+                    <content>
+
+                        <!-- contentRoot centres the page column horizontally (and vertically on tall screens) -->
+                        <StackPane fx:id="contentRoot" alignment="CENTER">
+                            <children>
+                                <VBox fx:id="homeContent"
+                                      maxWidth="1120.0"
+                                      maxHeight="-Infinity"
+                                      spacing="56.0"
+                                      styleClass="main-content">
+                                    <children>
+
+                                        <!-- ===================== HERO ===================== -->
+                                        <FlowPane alignment="CENTER"
+                                                  rowValignment="CENTER"
+                                                  columnHalignment="LEFT"
+                                                  hgap="40.0" vgap="36.0"
+                                                  styleClass="hero-section">
+                                            <children>
+
+                                                <VBox spacing="22.0"
+                                                      prefWidth="520.0" maxWidth="520.0"
+                                                      styleClass="hero-text">
+                                                    <children>
+                                                        <Label text="ADVANCED DIGITAL SECURITY"
+                                                               styleClass="eyebrow">
+                                                            <graphic>
+                                                                <Circle radius="3.0" styleClass="badge-dot"/>
+                                                            </graphic>
+                                                        </Label>
+
+                                                        <Label text="Secure Your Digital World With GuardianEye"
+                                                               wrapText="true"
+                                                               styleClass="hero-title"/>
+
+                                                        <Label text="Take control of your digital safety. Analyze passwords, remove hidden metadata and identify suspicious links with one powerful security platform."
+                                                               wrapText="true"
+                                                               styleClass="hero-description"/>
+
+                                                        <HBox spacing="16.0" styleClass="hero-actions">
+                                                            <children>
+                                                                <Button fx:id="exploreButton" text="Explore Features"
+                                                                        styleClass="primary-button"/>
+                                                                <Button fx:id="learnMoreButton" text="Learn More"
+                                                                        styleClass="secondary-button"/>
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- HERO ILLUSTRATION (pure JavaFX shapes, animated from App.java) -->
+                                                <StackPane prefWidth="460.0" prefHeight="440.0"
+                                                           minWidth="460.0" minHeight="440.0"
+                                                           maxWidth="460.0" maxHeight="440.0"
+                                                           styleClass="hero-visual">
+                                                    <children>
+
+                                                        <Circle fx:id="heroGlow" radius="215.0"
+                                                                styleClass="hero-glow" mouseTransparent="true"/>
+
+                                                        <Pane fx:id="orbitOuter"
+                                                              prefWidth="400.0" prefHeight="400.0"
+                                                              minWidth="400.0" minHeight="400.0"
+                                                              maxWidth="400.0" maxHeight="400.0"
+                                                              mouseTransparent="true">
+                                                            <children>
+                                                                <Circle centerX="200.0" centerY="200.0" radius="199.0" styleClass="ring-dashed"/>
+                                                                <Circle centerX="328.0" centerY="48.0" radius="7.0" styleClass="orbit-dot-gold"/>
+                                                                <Circle centerX="28.0" centerY="300.0" radius="6.0" styleClass="orbit-dot-violet"/>
+                                                                <Circle centerX="148.0" centerY="8.0" radius="4.0" styleClass="orbit-dot-gold"/>
+                                                            </children>
+                                                        </Pane>
+
+                                                        <Pane fx:id="orbitMid"
+                                                              prefWidth="300.0" prefHeight="300.0"
+                                                              minWidth="300.0" minHeight="300.0"
+                                                              maxWidth="300.0" maxHeight="300.0"
+                                                              mouseTransparent="true">
+                                                            <children>
+                                                                <Circle centerX="150.0" centerY="150.0" radius="149.0" styleClass="ring-gold"/>
+                                                                <Circle centerX="10.0" centerY="99.0" radius="5.0" styleClass="orbit-dot-gold"/>
+                                                                <Circle centerX="279.0" centerY="76.0" radius="6.0" styleClass="orbit-dot-violet"/>
+                                                                <Circle centerX="176.0" centerY="297.0" radius="4.0" styleClass="orbit-dot-gold"/>
+                                                            </children>
+                                                        </Pane>
+
+                                                        <Circle radius="118.0" styleClass="lens" mouseTransparent="true"/>
+
+                                                        <SVGPath content="M72 0 L144 27 V84 C144 125 115 153 72 173 C29 153 0 125 0 84 V27 Z"
+                                                                 styleClass="shield" mouseTransparent="true"/>
+                                                        <SVGPath content="M72 0 L144 27 V84 C144 125 115 153 72 173 C29 153 0 125 0 84 V27 Z"
+                                                                 scaleX="0.84" scaleY="0.84"
+                                                                 styleClass="shield-inner" mouseTransparent="true"/>
+
+                                                        <!-- Floating status chips (one per feature) -->
+                                                        <HBox fx:id="chipPassword" spacing="10.0" alignment="CENTER_LEFT"
+                                                              maxWidth="-Infinity" maxHeight="-Infinity"
+                                                              StackPane.alignment="TOP_LEFT"
+                                                              styleClass="hero-chip" mouseTransparent="true">
+                                                            <StackPane.margin><Insets top="38.0"/></StackPane.margin>
+                                                            <children>
+                                                                <Circle radius="4.0" styleClass="chip-dot-violet"/>
+                                                                <VBox spacing="2.0">
+                                                                    <children>
+                                                                        <Label text="Password strength" styleClass="chip-title"/>
+                                                                        <Label text="Strong" styleClass="chip-status"/>
+                                                                    </children>
+                                                                </VBox>
+                                                            </children>
+                                                        </HBox>
+
+                                                        <HBox fx:id="chipMetadata" spacing="10.0" alignment="CENTER_LEFT"
+                                                              maxWidth="-Infinity" maxHeight="-Infinity"
+                                                              StackPane.alignment="CENTER_RIGHT"
+                                                              styleClass="hero-chip" mouseTransparent="true">
+                                                            <StackPane.margin><Insets top="70.0"/></StackPane.margin>
+                                                            <children>
+                                                                <Circle radius="4.0" styleClass="chip-dot-gold"/>
+                                                                <VBox spacing="2.0">
+                                                                    <children>
+                                                                        <Label text="Image metadata" styleClass="chip-title"/>
+                                                                        <Label text="Scrubbed" styleClass="chip-status"/>
+                                                                    </children>
+                                                                </VBox>
+                                                            </children>
+                                                        </HBox>
+
+                                                        <HBox fx:id="chipPhishing" spacing="10.0" alignment="CENTER_LEFT"
+                                                              maxWidth="-Infinity" maxHeight="-Infinity"
+                                                              StackPane.alignment="BOTTOM_LEFT"
+                                                              styleClass="hero-chip" mouseTransparent="true">
+                                                            <StackPane.margin><Insets bottom="46.0" left="12.0"/></StackPane.margin>
+                                                            <children>
+                                                                <Circle radius="4.0" styleClass="chip-dot-gold"/>
+                                                                <VBox spacing="2.0">
+                                                                    <children>
+                                                                        <Label text="Phishing link" styleClass="chip-title"/>
+                                                                        <Label text="Blocked" styleClass="chip-status"/>
+                                                                    </children>
+                                                                </VBox>
+                                                            </children>
+                                                        </HBox>
+
+                                                    </children>
+                                                </StackPane>
+
+                                            </children>
+                                        </FlowPane>
+
+                                        <!-- ===================== FEATURES ===================== -->
+                                        <VBox fx:id="featureSection" spacing="30.0" alignment="TOP_CENTER" styleClass="feature-section">
+                                            <children>
+
+                                                <VBox spacing="10.0" alignment="CENTER">
+                                                    <children>
+                                                        <Label text="OUR SECURITY SOLUTIONS"
+                                                               styleClass="section-eyebrow"/>
+                                                        <Label text="Everything You Need To Stay Protected"
+                                                               wrapText="true"
+                                                               textAlignment="CENTER"
+                                                               styleClass="section-title"/>
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- Three equal columns that grow and shrink with the window -->
+                                                <GridPane hgap="24.0" vgap="24.0" styleClass="feature-row">
+                                                    <columnConstraints>
+                                                        <ColumnConstraints percentWidth="33.333" hgrow="ALWAYS" minWidth="200.0"/>
+                                                        <ColumnConstraints percentWidth="33.333" hgrow="ALWAYS" minWidth="200.0"/>
+                                                        <ColumnConstraints percentWidth="33.333" hgrow="ALWAYS" minWidth="200.0"/>
+                                                    </columnConstraints>
+                                                    <children>
+
+                                                        <!-- Password Analyzer -->
+                                                        <VBox GridPane.columnIndex="0" GridPane.rowIndex="0"
+                                                              GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS"
+                                                              fx:id="cardPassword" spacing="14.0" styleClass="feature-card">
+                                                            <children>
+                                                                <StackPane prefWidth="56.0" prefHeight="56.0"
+                                                                           minWidth="56.0" minHeight="56.0"
+                                                                           maxWidth="-Infinity" maxHeight="-Infinity"
+                                                                           styleClass="icon-tile">
+                                                                    <children>
+                                                                        <Pane prefWidth="28.0" prefHeight="28.0"
+                                                                              minWidth="28.0" minHeight="28.0"
+                                                                              maxWidth="28.0" maxHeight="28.0">
+                                                                            <children>
+                                                                                <SVGPath content="M8 13 V9.5 A6 6 0 0 1 20 9.5 V13" styleClass="icon-stroke"/>
+                                                                                <Rectangle x="4.0" y="13.0" width="20.0" height="14.0"
+                                                                                           arcWidth="6.0" arcHeight="6.0" styleClass="icon-fill"/>
+                                                                                <Circle centerX="14.0" centerY="19.0" radius="2.3" styleClass="icon-cut"/>
+                                                                                <Rectangle x="13.2" y="20.0" width="1.6" height="4.0" styleClass="icon-cut"/>
+                                                                            </children>
+                                                                        </Pane>
+                                                                    </children>
+                                                                </StackPane>
+                                                                <Label text="Password Analyzer" styleClass="card-title"/>
+                                                                <Label text="Evaluate password strength and identify potential security weaknesses."
+                                                                       wrapText="true" styleClass="card-description"/>
+                                                                <Region VBox.vgrow="ALWAYS"/>
+                                                                <Button fx:id="cardPasswordButton" text="Explore Analyzer →" styleClass="card-button"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                        <!-- Metadata Scrubber -->
+                                                        <VBox GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                                              GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS"
+                                                              fx:id="cardMetadata" spacing="14.0" styleClass="feature-card">
+                                                            <children>
+                                                                <StackPane prefWidth="56.0" prefHeight="56.0"
+                                                                           minWidth="56.0" minHeight="56.0"
+                                                                           maxWidth="-Infinity" maxHeight="-Infinity"
+                                                                           styleClass="icon-tile">
+                                                                    <children>
+                                                                        <Pane prefWidth="28.0" prefHeight="28.0"
+                                                                              minWidth="28.0" minHeight="28.0"
+                                                                              maxWidth="28.0" maxHeight="28.0">
+                                                                            <children>
+                                                                                <Rectangle x="3.0" y="4.0" width="22.0" height="20.0"
+                                                                                           arcWidth="6.0" arcHeight="6.0" styleClass="icon-stroke"/>
+                                                                                <Polyline points="5.0, 21.0, 11.0, 14.0, 15.0, 18.0, 18.0, 15.0, 23.0, 21.0"
+                                                                                          styleClass="icon-stroke"/>
+                                                                                <Circle centerX="19.0" centerY="10.0" radius="2.3" styleClass="icon-fill"/>
+                                                                            </children>
+                                                                        </Pane>
+                                                                    </children>
+                                                                </StackPane>
+                                                                <Label text="Metadata Scrubber" styleClass="card-title"/>
+                                                                <Label text="Remove hidden metadata from image files to improve your privacy."
+                                                                       wrapText="true" styleClass="card-description"/>
+                                                                <Region VBox.vgrow="ALWAYS"/>
+                                                                <Button fx:id="cardMetadataButton" text="Explore Scrubber →" styleClass="card-button"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                        <!-- Phishing Link Checker -->
+                                                        <VBox GridPane.columnIndex="2" GridPane.rowIndex="0"
+                                                              GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS"
+                                                              fx:id="cardPhishing" spacing="14.0" styleClass="feature-card">
+                                                            <children>
+                                                                <StackPane prefWidth="56.0" prefHeight="56.0"
+                                                                           minWidth="56.0" minHeight="56.0"
+                                                                           maxWidth="-Infinity" maxHeight="-Infinity"
+                                                                           styleClass="icon-tile">
+                                                                    <children>
+                                                                        <Pane prefWidth="28.0" prefHeight="28.0"
+                                                                              minWidth="28.0" minHeight="28.0"
+                                                                              maxWidth="28.0" maxHeight="28.0">
+                                                                            <children>
+                                                                                <Circle centerX="12.0" centerY="12.0" radius="8.5" styleClass="icon-stroke"/>
+                                                                                <Line startX="18.5" startY="18.5" endX="25.5" endY="25.5" styleClass="icon-stroke-thick"/>
+                                                                                <Line startX="12.0" startY="8.0" endX="12.0" endY="12.5" styleClass="icon-stroke"/>
+                                                                                <Circle centerX="12.0" centerY="15.8" radius="1.2" styleClass="icon-fill"/>
+                                                                            </children>
+                                                                        </Pane>
+                                                                    </children>
+                                                                </StackPane>
+                                                                <Label text="Phishing Link Checker" styleClass="card-title"/>
+                                                                <Label text="Inspect suspicious URLs and identify potential phishing threats."
+                                                                       wrapText="true" styleClass="card-description"/>
+                                                                <Region VBox.vgrow="ALWAYS"/>
+                                                                <Button fx:id="cardPhishingButton" text="Explore Checker →" styleClass="card-button"/>
+                                                            </children>
+                                                        </VBox>
+
+                                                    </children>
+                                                </GridPane>
+                                            </children>
+                                        </VBox>
+
+                                    </children>
+                                </VBox>
+                            </children>
+                        </StackPane>
+                    </content>
+                </ScrollPane>
+            </children>
+        </StackPane>
+    </center>
+
+    <!-- TOP NAVIGATION -->
+    <top>
+        <HBox alignment="CENTER" spacing="16.0"
+              minHeight="76.0" prefHeight="76.0"
+              styleClass="top-navigation">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" minWidth="-Infinity">
+                    <children>
+                        <SVGPath content="M10 0 L20 4 V11 C20 16.5 15.5 20.5 10 23 C4.5 20.5 0 16.5 0 11 V4 Z"
+                                 styleClass="brand-mark"/>
+                        <HBox spacing="0" alignment="CENTER_LEFT" minWidth="-Infinity">
+                            <children>
+                                <Label minWidth="-Infinity" text="GUARDIAN" styleClass="brand"/>
+                                <Label minWidth="-Infinity" text="EYE" styleClass="brand-highlight"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER" spacing="26.0" minWidth="-Infinity">
+                    <children>
+                        <Label fx:id="homeLink"
+                               minWidth="-Infinity"
+                               text="Home"
+                               styleClass="nav-link, active-link"/>
+                        <Label fx:id="passwordLink"
+                                minWidth="-Infinity"
+                                text="Password Security"
+                                styleClass="nav-link"/>
+                        <Label fx:id="metadataLink" minWidth="-Infinity" text="Metadata" styleClass="nav-link"/>
+                        <Label fx:id="phishingLink" minWidth="-Infinity" text="Phishing Protection" styleClass="nav-link"/>
+                    </children>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="getStartedButton" text="Get Started" minWidth="-Infinity" styleClass="nav-button"/>
+            </children>
+        </HBox>
+    </top>
+
+</BorderPane>

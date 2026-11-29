@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.guardianeye.ui.MeterBar?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Phishing Protection screen. Styled by styles.css (loaded by the main window). -->
+<VBox maxWidth="1120.0" maxHeight="-Infinity"
+      spacing="30.0" alignment="TOP_CENTER"
+      styleClass="main-content"
+      xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.guardianeye.controller.PhishingController">
+    <children>
+
+        <VBox spacing="10.0" alignment="CENTER">
+            <children>
+                <Label text="PHISHING PROTECTION" styleClass="section-eyebrow"/>
+                <Label text="Phishing Link Checker" styleClass="section-title"/>
+                <Label text="Inspect suspicious URLs and identify potential phishing threats."
+                       wrapText="true" textAlignment="CENTER" maxWidth="620.0"
+                       styleClass="page-subtitle"/>
+            </children>
+        </VBox>
+
+        <!-- INPUT -->
+        <VBox maxWidth="860.0" spacing="14.0" styleClass="panel">
+            <children>
+                <Label text="Paste a link to analyze" styleClass="panel-title"/>
+
+                <TextField fx:id="urlInput" promptText="https://example.com/login"
+                           maxWidth="Infinity" onAction="#onAnalyze"
+                           styleClass="guardian-input"/>
+
+                <Label fx:id="inputError" wrapText="true" styleClass="inline-error"/>
+
+                <HBox spacing="12.0">
+                    <children>
+                        <Button text="Analyze URL" onAction="#onAnalyze" styleClass="primary-button"/>
+                        <Button text="Clear" onAction="#onClear" styleClass="secondary-button"/>
+                    </children>
+                </HBox>
+
+                <Label text="Safe by design: the link is only examined as text. GuardianEye never opens it, loads the page, contacts the website or downloads anything."
+                       wrapText="true" styleClass="note-text"/>
+            </children>
+        </VBox>
+
+        <!-- RESULT -->
+        <VBox fx:id="resultPanel" maxWidth="860.0" spacing="18.0" styleClass="panel">
+            <children>
+                <HBox alignment="BASELINE_LEFT" spacing="12.0">
+                    <children>
+                        <Label text="Result" styleClass="field-label"/>
+                        <Label fx:id="riskLabel" styleClass="result-level"/>
+                        <Label fx:id="scoreLabel" styleClass="result-score" HBox.hgrow="ALWAYS"
+                               maxWidth="Infinity" alignment="CENTER_RIGHT"/>
+                    </children>
+                </HBox>
+
+                <MeterBar fx:id="meter"/>
+
+                <Label fx:id="summaryLabel" wrapText="true" styleClass="summary-text"/>
+
+                <VBox spacing="8.0" styleClass="detail-box">
+                    <children>
+                        <HBox spacing="14.0">
+                            <children>
+                                <Label text="Analyzed link" minWidth="120.0" styleClass="meta-key"/>
+                                <Label fx:id="urlValue" wrapText="true" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                       styleClass="meta-value"/>
+                            </children>
+                        </HBox>
+                        <HBox spacing="14.0">
+                            <children>
+                                <Label text="Website name" minWidth="120.0" styleClass="meta-key"/>
+                                <Label fx:id="hostValue" wrapText="true" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                       styleClass="meta-value"/>
+                            </children>
+                        </HBox>
+                        <HBox spacing="14.0">
+                            <children>
+                                <Label text="Belongs to" minWidth="120.0" styleClass="meta-key"/>
+                                <Label fx:id="domainValue" wrapText="true" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                       styleClass="meta-value"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <Label text="Why this result" styleClass="panel-subtitle"/>
+                <VBox fx:id="indicatorsBox" spacing="12.0"/>
+
+                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                    <children>
+                        <Button fx:id="copyButton" text="Copy defanged link" onAction="#onCopySafe"
+                                styleClass="secondary-button"/>
+                        <Label fx:id="copyStatus" styleClass="note-text"/>
+                    </children>
+                </HBox>
+
+                <Label text="Heuristic analysis cannot guarantee whether a website is safe or dangerous. GuardianEye checks the shape of the address with built-in rules; it does not use a live threat database and never visits the site. When in doubt, do not enter passwords or payment details, and go to the service by typing its address yourself."
+                       wrapText="true" maxWidth="Infinity" styleClass="disclaimer"/>
+            </children>
+        </VBox>
+
+    </children>
+</VBox>
